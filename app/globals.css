@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 96%;
+    --foreground: 0 0% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 348 81% 49%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 13% 92%;
+    --muted-foreground: 220 8% 44%;
+    --accent: 220 13% 92%;
+    --accent-foreground: 0 0% 13%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 63% 45%;
+    --warning: 36 100% 45%;
+    --border: 220 13% 89%;
+    --input: 220 13% 85%;
+    --ring: 348 81% 49%;
+    --chart-1: 348 81% 49%;
+    --chart-2: 0 0% 20%;
+    --chart-3: 145 63% 42%;
+    --chart-4: 36 100% 45%;
+    --chart-5: 205 80% 45%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 348 81% 49%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 60% 45%;
+    --warning: 36 92% 56%;
+    --border: 0 0% 20%;
+    --input: 0 0% 22%;
+    --ring: 348 81% 49%;
+    --chart-1: 348 81% 55%;
+    --chart-2: 0 0% 75%;
+    --chart-3: 145 55% 45%;
+    --chart-4: 36 92% 55%;
+    --chart-5: 205 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* status badge color tokens */
+.status-available { background: hsl(145 63% 45% / 0.12); color: hsl(145 70% 28%); }
+.status-assigned { background: hsl(217 91% 60% / 0.14); color: hsl(217 80% 38%); }
+.status-reserved, .status-pending { background: hsl(38 92% 50% / 0.16); color: hsl(32 85% 32%); }
+.status-maintenance { background: hsl(25 95% 53% / 0.15); color: hsl(25 80% 34%); }
+.status-calibration { background: hsl(189 95% 40% / 0.14); color: hsl(190 85% 28%); }
+.status-lost, .status-rejected, .status-open { background: hsl(0 84% 60% / 0.14); color: hsl(0 74% 38%); }
+.status-scrapped, .status-cancelled { background: hsl(240 5% 50% / 0.14); color: hsl(240 5% 35%); }
+.status-approved, .status-completed { background: hsl(160 84% 39% / 0.14); color: hsl(160 80% 26%); }
+.dark .status-available { color: hsl(145 60% 62%); }
+.dark .status-assigned { color: hsl(217 90% 72%); }
+.dark .status-reserved, .dark .status-pending { color: hsl(38 92% 62%); }
+.dark .status-maintenance { color: hsl(25 95% 66%); }
+.dark .status-calibration { color: hsl(189 90% 62%); }
+.dark .status-lost, .dark .status-rejected, .dark .status-open { color: hsl(0 90% 72%); }
+.dark .status-scrapped, .dark .status-cancelled { color: hsl(240 5% 72%); }
+.dark .status-approved, .dark .status-completed { color: hsl(160 75% 60%); }
+
+/* soft card shadow */
+.card-shadow {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.05);
+}
+.dark .card-shadow {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.25);
+}
+
+/* KPI card accent bar */
+.kpi-bar {
+  position: relative;
+  overflow: hidden;
+}
+.kpi-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kpi-color, hsl(var(--primary)));
+}
+
+/* subtle enter animation */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.3); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.5); }
